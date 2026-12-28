@@ -1,0 +1,66 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+base.archivesName = 'wayward-realms-mob-combat-neoforge'
+
+sourceSets {
+    gametest {
+        java.srcDir '../common/src/gametest/java'
+        resources.srcDir '../common/src/gametest/resources'
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+neoForge {
+    version = rootProject.neoforge_version
+    mods {
+        wayward_realms_mob_combat {
+            sourceSet sourceSets.main
+        }
+        wayward_realms_mob_combat_tests {
+            sourceSet sourceSets.gametest
+        }
+    }
+    runs {
+        server {
+            server()
+            loadedMods = [project.neoForge.mods.wayward_realms_mob_combat]
+            gameDirectory = file('run-server')
+        }
+        client {
+            client()
+            loadedMods = [project.neoForge.mods.wayward_realms_mob_combat]
+            gameDirectory = file('run-client')
+        }
+        gametest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = layout.buildDirectory.dir('gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'wayward_realms_mob_combat_tests'
+            systemProperty 'wayward.testStructureRoot', file('src/gametest/resources').absolutePath
+            if (project.hasProperty('skillsTestDir')) systemProperty 'mobcombat.testSkills', 'true'
+            programArguments.addAll '--tests', 'wayward_realms_mob_combat_tests:*',
+                    '--report', layout.buildDirectory.file('gametest-results.xml').get().asFile.absolutePath
+        }
+    }
+}
+
+dependencies {
+    implementation "maven.modrinth:better-combat:${rootProject.better_combat_neoforge_version}"
+    implementation "maven.modrinth:cloth-config:${rootProject.cloth_config_neoforge_version}"
+    implementation "maven.modrinth:player-animation-library:${rootProject.player_animation_version}"
+}
+
+sourceSets.main {
+    java.srcDirs '../common/src/main/java', '../engine/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}

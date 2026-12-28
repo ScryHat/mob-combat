@@ -1,0 +1,36 @@
+{
+  "weights": [[25, 25, 25, 25], [100, 0, 0, 0], [0, 100, 0, 0], [0, 0, 100, 0], [10, 20, 30, 40]],
+  "strength_weights": [70, 25, 5],
+  "tiers": {
+    "normal": {"health":1,"damage":1,"modifiers":0,"control_resistance":0},
+    "veteran": {"health":2,"damage":1.2,"modifiers":1,"control_resistance":0.25},
+    "elite": {"health":3,"damage":1.3,"modifiers":2,"control_resistance":0.5},
+    "champion": {"health":4,"damage":1.4,"modifiers":3,"control_resistance":0.75}
+  },
+  "pools": {
+    "offensive": ["wayward_realms_mob_combat:executioner", "wayward_realms_mob_combat:venomous",
+      "wayward_realms_mob_combat:brutal", "wayward_realms_mob_combat:frenzied",
+      "wayward_realms_mob_combat:draining", "wayward_realms_mob_combat:incendiary",
+      "wayward_realms_mob_combat:glacial", "wayward_realms_mob_combat:electrifying",
+      {"effect":"fixture:absent","optional":true}],
+    "defensive": ["wayward_realms_mob_combat:armored"],
+    "special": ["wayward_realms_mob_combat:swift"]
+  },
+  "payloads": {
+    "wayward_realms_mob_combat:venomous": {"on_hit":[{"effect":"minecraft:poison","duration_ticks":[40,60,80],"amplifier":0}]},
+    "wayward_realms_mob_combat:grounded": {"resistance_attribute":"minecraft:follow_range"},
+    "wayward_realms_mob_combat:frostborn": {"resistance_attribute":"damagetypes:frost_resistance"},
+    "wayward_realms_mob_combat:incendiary": {"ignite":{"damage_per_second":[1,1.5,2],"seconds":[2,3,3]}},
+    "wayward_realms_mob_combat:electrifying": {"damage":{"type":"damagetypes:lightning_attack","amount":[1,2,3],"extra":true}},
+    "wayward_realms_mob_combat:glacial": {"damage":{"type":"damagetypes:frost_attack","amount":[1,2,3],"extra":true}}
+  },
+  "abilities": [
+    {"id":"fixture:ring","action":"nova","windup_ticks":12,"cooldown_ticks":36,"radius_blocks":5,
+      "damage":{"type":"minecraft:mob_attack","amount":3},"on_hit":[{"effect":"minecraft:slowness","duration_ticks":30,"amplifier":0}]},
+    {"id":"fixture:blind","action":"nova","windup_ticks":8,"cooldown_ticks":40,"radius_blocks":5,
+      "on_hit":[{"effect":"minecraft:blindness","duration_ticks":50,"amplifier":0}]},
+    {"id":"fixture:cone","action":"skill","skill":"fixture:fan","cooldown_ticks":50,"power":4,"optional":true},
+    {"id":"fixture:disk","action":"skill","skill":"fixture:circle","cooldown_ticks":50,"power":4,"optional":true},
+    {"id":"fixture:slash","action":"skill","skill":"fixture:slash","cooldown_ticks":50,"power":4,"optional":true}
+  ]
+}

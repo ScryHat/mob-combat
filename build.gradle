@@ -1,0 +1,34 @@
+plugins {
+    id 'base'
+    id 'net.fabricmc.fabric-loom' version '1.17.17' apply false
+    id 'net.neoforged.moddev' version '2.0.150' apply false
+}
+
+allprojects {
+    group = 'dev.waywardrealms'
+    version = rootProject.mod_version
+    repositories {
+        mavenCentral()
+        maven { url = 'https://api.modrinth.com/maven' }
+    }
+}
+
+subprojects {
+    plugins.withId('java') {
+        java {
+            toolchain.languageVersion = JavaLanguageVersion.of(25)
+            withSourcesJar()
+        }
+        tasks.withType(JavaCompile).configureEach {
+            options.release = 25
+            options.encoding = 'UTF-8'
+        }
+        if (name in ['fabric', 'neoforge'] && project.hasProperty('skillsTestDir')) {
+            configurations.matching { it.name == 'gametestRuntimeOnly' }.all { runtime ->
+                project.dependencies.add(runtime.name, project.fileTree("${project.skillsTestDir}/${project.name}") { include '*.jar' })
+                project.dependencies.add(runtime.name, "maven.modrinth:spell-engine:1.10.9+26.2-${project.name}")
+                project.dependencies.add(runtime.name, "maven.modrinth:spell-power:1.6.2+26.2-${project.name}")
+            }
+        }
+    }
+}

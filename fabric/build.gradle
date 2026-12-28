@@ -1,0 +1,74 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+base.archivesName = 'wayward-realms-mob-combat-fabric'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    implementation "maven.modrinth:better-combat:${rootProject.better_combat_fabric_version}"
+    implementation "maven.modrinth:cloth-config:${rootProject.cloth_config_fabric_version}"
+    implementation "maven.modrinth:player-animation-library:${rootProject.player_animation_version}"
+}
+
+sourceSets.main {
+    java.srcDirs '../common/src/main/java', '../engine/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+sourceSets {
+    clientGametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+    gametest {
+        java.srcDir '../common/src/gametest/java'
+        resources.srcDir '../common/src/gametest/resources'
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+loom {
+    mods {
+        wayward_realms_mob_combat { sourceSet sourceSets.main }
+        wayward_realms_mob_combat_tests { sourceSet sourceSets.gametest }
+        wayward_realms_mob_combat_client_tests { sourceSet sourceSets.clientGametest }
+    }
+    runs {
+        heavyReview {
+            client()
+            source sourceSets.main
+            runDir 'run-heavy-review'
+        }
+        clientGametest {
+            client()
+            source sourceSets.clientGametest
+            vmArg '-Dfabric.client.gametest'
+            runDir 'build/client-gametest'
+        }
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            if (project.hasProperty('skillsTestDir')) vmArg '-Dmobcombat.testSkills=true'
+            vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get()}/gametest-results.xml"
+            runDir 'build/gametest'
+        }
+    }
+}
+
+processClientGametestResources {
+    from('../common/src/gametest/resources/data/wayward_realms_mob_combat/dungeon/encounters.json') {
+        into 'fixtures'
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}

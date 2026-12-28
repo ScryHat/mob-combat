@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="wayward_realms_mob_combat_tests"
+version="1"
+displayName="Wayward Realms Mob Combat Tests"

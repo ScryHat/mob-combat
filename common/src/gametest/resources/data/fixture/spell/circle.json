@@ -1,0 +1,7 @@
+{
+  "school":"spell_power:arcane","range":5,
+  "active":{"cast":{"duration":0.75,"haste_affected":false}},
+  "target":{"type":"AREA","area":{"angle_degrees":360}},
+  "deliver":{"type":"DIRECT"},
+  "impacts":[{"action":{"type":"DAMAGE","damage":{"spell_power_coefficient":0.5,"knockback":0}}}]
+}

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.waywardrealms.mobcombat.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["MobMixin", "DungeonLivingEntityMixin", "ExecuteSummonMixin", "MeleeAttackGoalMixin", "BrainMeleeAttackMixin"],
+  "client": ["client.HumanoidRenderStateMixin", "client.HumanoidMobRendererMixin", "client.EntityRendererMixin", "client.ZombieModelMixin", "client.PiglinModelMixin", "client.SkeletonModelMixin", "client.IllagerModelMixin", "client.IllagerRendererMixin", "client.ZombieVillagerModelMixin", "client.ZombifiedPiglinModelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

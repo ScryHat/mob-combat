@@ -1,0 +1,14 @@
+.gradle/
+**/build/
+**/run/
+**/run-client/
+**/run-server/
+**/run-heavy-review/
+.idea/
+*.iml
+.DS_Store
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+**/saves/
+**/crash-reports/

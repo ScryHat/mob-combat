@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "wayward_realms_mob_combat",
+  "version": "${version}",
+  "name": "ScryHat Mob Combat",
+  "description": "Timed melee with Better Combat profiles and optional authored encounter abilities.",
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.waywardrealms.mobcombat.fabric.MobCombatFabric"],
+    "client": ["dev.waywardrealms.mobcombat.fabric.MobCombatFabricClient"]
+  },
+  "mixins": ["wayward_realms_mob_combat.mixins.json"],
+  "depends": {
+    "java": ">=25",
+    "minecraft": "26.2",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "bettercombat": ">=3.2.2 <3.3"
+  }
+}

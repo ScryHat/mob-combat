@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="wayward_realms_mob_combat"
+version="${version}"
+displayName="ScryHat Mob Combat"
+description="Timed melee with Better Combat profiles and optional authored encounter abilities."
+
+[[dependencies.wayward_realms_mob_combat]]
+modId="minecraft"
+type="required"
+versionRange="[26.2,26.3)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wayward_realms_mob_combat]]
+modId="neoforge"
+type="required"
+versionRange="[26.2.0.95,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wayward_realms_mob_combat]]
+modId="bettercombat"
+type="required"
+versionRange="[3.2.2,3.3)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="wayward_realms_mob_combat.mixins.json"

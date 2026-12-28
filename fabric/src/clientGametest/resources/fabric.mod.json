@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "wayward_realms_mob_combat_client_tests",
+  "version": "1",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.waywardrealms.mobcombat.test.CombatClientTest"]
+  },
+  "depends": {
+    "wayward_realms_mob_combat": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
