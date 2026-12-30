@@ -174,3 +174,19 @@ separate `fabric/` and `neoforge/` subdirectories of an external directory.
 Pass `-PskillsTestDir=/path/to/directory` to both server GameTest tasks. The
 test runtime resolves Spell Engine and Spell Power separately. The Gradle
 wrapper is Apache-2.0 licensed; see its script headers and embedded license.
+
+## Build and release policy
+
+Pull requests, non-`main` branches and tags run read-only checks. A push to
+`main` runs the same Java 25 engine tests and Fabric and NeoForge builds before
+calling the shared ScryHat publisher. A failed check blocks publication.
+
+Mob Combat is unreleased. Merge its shared catalog registration first. Only
+a new release intent in the root `release.json` requests publication. For an
+intentional release, update `mod_version` in `gradle.properties` alongside
+the manifest. The publisher does not inject a version: both built JAR
+descriptors must match the manifest exactly.
+
+Use exactly three fields: `version`, `channel` and a plain-text `changelog`.
+Pair `x.y.z` with `stable` or `x.y.z-beta.N` with `beta`. A version bump,
+tag or successful build alone does not publish a release or update the catalog.
